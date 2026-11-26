@@ -371,6 +371,8 @@ void MenuConfig::SaveConfig()
 	ini.SetBoolValue(section_settings.c_str(), "DeathModelReset", checkSelfDeathModel);
 	ini.SetDoubleValue(section_settings.c_str(), "menuPosX", (menuPos.x + 0.0598f) * 100);
 	ini.SetDoubleValue(section_settings.c_str(), "menuPosY", (menuPos.y + 0.074f) * 100);
+	ini.SetDoubleValue(section_settings.c_str(), "fpsCounterPosX", fpsCounterPos.x);
+    ini.SetDoubleValue(section_settings.c_str(), "fpsCounterPosY", fpsCounterPos.y);
 	ini.SetBoolValue(section_settings.c_str(), "Titlebox_Globe", Menu::enableGlareEffect);
 	ini.SetBoolValue(section_settings.c_str(), "centre_title", Menu::centerTitleText);
 	ini.SetBoolValue(section_settings.c_str(), "centre_options", Menu::centerOptionText);
