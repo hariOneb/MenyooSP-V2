@@ -147,6 +147,7 @@ static DWORD nextDeferredInitCheckTimeMs = 0;
 static constexpr DWORD kDeferredInitRetryDelayMs = 1000;
 
 Vector2 menuPos;
+Vector2 fpsCounterPos;
 Vector2 g_deltaCursorNormal;
 float currentOptionY;
 
