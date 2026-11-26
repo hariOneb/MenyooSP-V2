@@ -71,6 +71,7 @@ extern bool numberInputActive;
 extern bool menuHasNotOpened;
 
 extern Vector2 menuPos;
+extern Vector2 fpsCounterPos;
 extern Vector2 g_deltaCursorNormal;
 extern float currentOptionY;
 
