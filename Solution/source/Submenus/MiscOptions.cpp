@@ -853,6 +853,16 @@ namespace sub
 		bool revealMinimap = false;
 
 		void HudOptionsMenu()
+        AddToggle("Display FPS", FPSCounter::bDisplayFps);
+        bool fpsXPlus = false, fpsXMinus = false;
+        bool fpsYPlus = false, fpsYMinus = false;
+        AddNumber("FPS Position X", fpsCounterPos.x, 3, null, fpsXPlus, fpsXMinus);
+        AddNumber("FPS Position Y", fpsCounterPos.y, 3, null, fpsYPlus, fpsYMinus);
+        if (fpsXPlus) fpsCounterPos.x += 0.001f;
+        if (fpsXMinus) fpsCounterPos.x -= 0.001f;
+
+        if (fpsYPlus) fpsCounterPos.y += 0.001f;
+        if (fpsYMinus) fpsCounterPos.y -= 0.001f;
 		{
 			AddTitle("HUD Options");
 
@@ -867,6 +877,17 @@ namespace sub
 			AddToggle("Display XYZH Coords", bDisplayXyzhCoords);
 			AddOptionDescription("Shows your position and heading (H) on screen.");
 			AddToggle("Display FPS", FPSCounter::bDisplayFps);
+
+            bool fpsXPlus = false, fpsXMinus = false;
+            bool fpsYPlus = false, fpsYMinus = false;
+
+            AddNumber("FPS Position X", fpsCounterPos.x, 3, null, fpsXPlus, fpsXMinus);
+            AddNumber("FPS Position Y", fpsCounterPos.y, 3, null, fpsYPlus, fpsYMinus);
+
+            if (fpsXPlus) fpsCounterPos.x += 0.001f;
+            if (fpsXMinus) fpsCounterPos.x -= 0.001f;
+            if (fpsYPlus) fpsCounterPos.y += 0.001f;
+            if (fpsYMinus) fpsCounterPos.y -= 0.001f;
 			AddToggle("Hide HUD", hideHUD);
 			AddToggle("Show Full HUD", showFullHUD);
 			AddOptionDescription("Shows all HUD elements, e.g. cash and ammo.");
