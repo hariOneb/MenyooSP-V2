@@ -1898,11 +1898,22 @@ void DrawGameInfo()
 	};
 
 	if (FPSCounter::bDisplayFps)
-	{
-		auto fps = FPSCounter::g_fpsCounter.Get();
-		drawText(std::to_string(fps) + " FPS");
-		hudY += HUD_LINE_HEIGHT/2; // for visual separation between hud elements
-	}
+{
+    auto fps = FPSCounter::g_fpsCounter.Get();
+
+    float originalHudX = hudX;
+    float originalHudY = hudY;
+
+    hudX += fpsCounterPos.x;
+    hudY += fpsCounterPos.y;
+
+    drawText(std::to_string(fps) + " FPS");
+
+    hudX = originalHudX;
+    hudY = originalHudY;
+
+    hudY += HUD_LINE_HEIGHT/2; // for visual separation between hud elements
+}
 
 	if (bDisplayXyzhCoords)
 	{
